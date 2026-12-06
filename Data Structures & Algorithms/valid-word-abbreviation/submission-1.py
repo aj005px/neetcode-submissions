@@ -1,0 +1,18 @@
+class Solution:
+    def validWordAbbreviation(self, word: str, abbr: str) -> bool:
+        w,a = len(word),len(abbr)
+        i=j=0
+        while i<w and j<a:  
+            if word[i] == abbr[j]:
+                i+=1
+                j+=1
+            
+            elif abbr[j].isalpha() or abbr[j] == '0':
+                return False
+            else:
+                sublen = 0
+                while j<a and abbr[j].isdigit():
+                    sublen = sublen * 10 + int(abbr[j])
+                    j += 1
+                i += sublen
+        return i == w and j == a
